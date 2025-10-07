@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ataque de Ransomware — Charles Darwin School</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #333333;
+        }
+
+        .nav-link {
+            transition: color .3s, border-bottom-color .3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0d47a1;
+            border-bottom-color: #0d47a1;
+        }
+
+        .kpi-card {
+            background: #fff;
+            border-radius: .75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07);
+        }
+
+        .step-item,
+        .vector-card {
+            transition: all .3s;
+            cursor: pointer;
+        }
+
+        .step-item.active {
+            background: #e3f2fd;
+            border-color: #0d47a1;
+            transform: scale(1.03);
+        }
+
+        .vector-card.active {
+            border-color: #c62828;
+            background: #ffebee;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 350px;
+        }
+
+        footer {
+            font-size: .9rem;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-3" aria-label="Navegação Principal">
+            <div class="flex items-center justify-between">
+                <h1 class="text-xl font-bold text-[#0d47a1]">Análise do Incidente — Charles Darwin School</h1>
+                <div class="hidden md:block">
+                    <a href="#resumo" class="nav-link px-3 py-2 rounded-md text-sm font-semibold"
+                        aria-label="Ir para a seção Resumo">Resumo</a>
+                    <a href="#fases" class="nav-link px-3 py-2 rounded-md text-sm font-semibold"
+                        aria-label="Ir para a seção Fases do Ataque">Fases do Ataque</a>
+                    <a href="#impacto" class="nav-link px-3 py-2 rounded-md text-sm font-semibold"
+                        aria-label="Ir para a seção Impacto">Impacto</a>
+                    <a href="#controles" class="nav-link px-3 py-2 rounded-md text-sm font-semibold"
+                        aria-label="Ir para a seção Controles">Controles</a>
+                    <a href="#resposta" class="nav-link px-3 py-2 rounded-md text-sm font-semibold"
+                        aria-label="Ir para a seção Resposta">Resposta</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- Resumo -->
+        <section id="resumo" class="mb-16 scroll-mt-20" aria-labelledby="resumo-titulo">
+            <div class="text-center mb-8">
+                <h2 id="resumo-titulo" class="text-3xl md:text-4xl font-bold text-[#0d47a1] mb-4">Resumo do Incidente
+                </h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                    Em setembro de 2024, a Charles Darwin School, uma escola de ensino médio no sul de Londres,
+                    foi alvo de um ataque de ransomware que forçou o fechamento da escola por vários dias e fez com que
+                    cerca de <strong>1.300 alunos</strong> fossem enviados para casa. Durante a contenção, as contas
+                    Microsoft 365 foram
+                    desativadas como precaução e todos os dispositivos dos funcionários foram removidos para limpeza.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="kpi-card">
+                    <h3 class="text-lg font-semibold text-gray-500 mb-2">Alunos afetados</h3>
+                    <p class="text-3xl font-bold text-[#0d47a1]">~1.300</p>
+                </article>
+                <article class="kpi-card">
+                    <h3 class="text-lg font-semibold text-gray-500 mb-2">Dados exfiltrados (relatório)</h3>
+                    <p class="text-3xl font-bold text-[#0d47a1]">>200 GB</p>
+                </article>
+                <article class="kpi-card">
+                    <h3 class="text-lg font-semibold text-gray-500 mb-2">Grupo relatado no PDF</h3>
+                    <p class="text-3xl font-bold text-[#0d47a1]">BlackSuit</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Fases do Ataque -->
+        <section id="fases" class="mb-16 scroll-mt-20" aria-labelledby="fases-titulo">
+            <div class="text-center mb-8">
+                <h2 id="fases-titulo" class="text-3xl md:text-4xl font-bold text-[#0d47a1] mb-4">Fases do Ataque</h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">A análise a seguir é baseada no relatório técnico
+                    fornecido (fases e controles recomendados).</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div id="lifecycle-details" class="bg-white p-6 rounded-lg shadow-sm">
+                    <p class="text-gray-700" id="fase-text">Selecione uma fase para ver os detalhes.</p>
+                </div>
+
+                <div class="flex flex-col space-y-3">
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="1" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 1: Acesso Inicial">
+                        <h3 class="font-semibold text-lg">1. Acesso Inicial</h3>
+                        <p class="text-sm text-gray-600">Phishing, RDP exposto ou exploração de vulnerabilidades.</p>
+                    </div>
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="2" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 2: Movimentação Lateral e Exfiltração">
+                        <h3 class="font-semibold text-lg">2. Movimentação Lateral e Exfiltração</h3>
+                        <p class="text-sm text-gray-600">Atacantes mapeiam a rede, roubam dados (>200 GB relatados) e
+                            escalonam privilégios.</p>
+                    </div>
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="3" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 3: Execução do Ransomware">
+                        <h3 class="font-semibold text-lg">3. Execução do Ransomware</h3>
+                        <p class="text-sm text-gray-600">Criptografia e perda de acesso a serviços críticos (email,
+                            sistemas escolares).</p>
+                    </div>
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="4" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 4: Extorsão e Divulgação">
+                        <h3 class="font-semibold text-lg">4. Extorsão e Divulgação</h3>
+                        <p class="text-sm text-gray-600">Dados publicados em site de vazamento; exigência de pagamento
+                            para chave/remoção.</p>
+                    </div>
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="5" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 5: Limpeza e Recuperação">
+                        <h3 class="font-semibold text-lg">5. Limpeza e Recuperação</h3>
+                        <p class="text-sm text-gray-600">Remoção de malware, restauração de sistemas e dados a partir de
+                            backups.</p>
+                    </div>
+                    <div class="step-item p-4 rounded-lg border-2 border-gray-200" data-step="6" tabindex="0"
+                        role="button" aria-label="Detalhes da fase 6: Pós-Incidente e Lições Aprendidas">
+                        <h3 class="font-semibold text-lg">6. Pós-Incidente e Lições Aprendidas</h3>
+                        <p class="text-sm text-gray-600">Análise forense, atualização de políticas de segurança e
+                            treinamento.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impacto -->
+        <section id="impacto" class="mb-16 scroll-mt-20" aria-labelledby="impacto-titulo">
+            <div class="text-center mb-8">
+                <h2 id="impacto-titulo" class="text-3xl md:text-4xl font-bold text-[#0d47a1] mb-4">Impacto Operacional
+                </h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">Fechamento temporário das atividades, remoção de
+                    dispositivos para limpeza e desativação de contas para conter o ataque.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-[#333333]">O que aconteceu na prática</h3>
+                    <ul class="list-disc ml-5 text-gray-700">
+                        <li>Escola fechada por dias para contenção e replanejamento.</li>
+                        <li>~1.300 alunos enviados para casa; professores replanejaram aulas. </li>
+                        <li>Contas MS365 desativadas como medida preventiva.</li>
+                        <li>Volume de dados exfiltrados relatado no relatório técnico: >200 GB.</li>
+                    </ul>
+                </article>
+
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-xl font-bold mb-2 text-[#333333]">Contexto mais amplo</h3>
+                    <p class="text-gray-700">
+                        O ataque faz parte de uma tendência maior de incidentes contra instituições de ensino no Reino
+                        Unido e globalmente,
+                        com centenas de ocorrências reportadas às autoridades nos últimos anos.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Controles / Proteção -->
+        <section id="controles" class="mb-16 scroll-mt-20" aria-labelledby="controles-titulo">
+            <div class="text-center mb-8">
+                <h2 id="controles-titulo" class="text-3xl md:text-4xl font-bold text-[#0d47a1] mb-4">Controles
+                    recomendados</h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">Medidas práticas para reduzir o risco e o impacto —
+                    baseadas no relatório técnico.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">📦 Backups Imutáveis e Offline</h3>
+                    <p>Manter cópias isoladas que não podem ser sobrescritas pelo ransomware e testar restaurações
+                        regularmente.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">🔐 MFA e Princípio do Menor Privilégio</h3>
+                    <p>Ativar autenticação multifator e reduzir privilégios administrativos apenas ao necessário.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">🛠️ Patching e Inventário de Ativos</h3>
+                    <p>Aplicar patches rapidamente e manter inventário atualizado para priorizar proteção.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">👥 Treinamento de Conscientização</h3>
+                    <p>Capacitar funcionários e alunos para reconhecer phishing e engenharia social.</p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">🔎 EDR e Monitoramento</h3>
+                    <p>Detectar padrões anômalos (criptografia massiva, exfiltração) e disparar respostas automáticas.
+                    </p>
+                </article>
+                <article class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-semibold text-lg mb-2 text-[#2e7d32]">📋 Plano de Resposta a Incidentes</h3>
+                    <p>Ter um PRI testado que descreva responsabilidades, comunicação com pais/autoridades e passos de
+                        restauração.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- O que fazer (resposta) -->
+        <section id="resposta" class="mb-16 scroll-mt-20" aria-labelledby="resposta-titulo">
+            <div class="text-center mb-8">
+                <h2 id="resposta-titulo" class="text-3xl md:text-4xl font-bold text-[#0d47a1] mb-4">O que fazer se
+                    ocorrer um ataque</h2>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">Passos imediatos para contenção e recuperação.</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-4">
+                <article class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-[#c62828]">
+                    <h3 class="font-semibold text-lg">Isolar e Contener</h3>
+                    <p>Desconectar sistemas afetados da rede e remover dispositivos comprometidos para análise forense.
+                    </p>
+                </article>
+                <article class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-[#c62828]">
+                    <h3 class="font-semibold text-lg">Acionar o PRI e equipes especializadas</h3>
+                    <p>Contactar a equipe de TI, forense digital e, se necessário, autoridades competentes.</p>
+                </article>
+                <article class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-[#c62828]">
+                    <h3 class="font-semibold text-lg">Comunicar pais e partes interessadas</h3>
+                    <p>Transparência controlada: comunicar riscos e medidas tomadas (ex.: desativação de contas).</p>
+                </article>
+                <article class="bg-white p-5 rounded-lg shadow-sm border-l-4 border-[#c62828]">
+                    <h3 class="font-semibold text-lg">Restaurar a partir de backups limpos</h3>
+                    <p>Evitar pagar resgate quando possível; restauração de backups imutáveis é a solução mais segura.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-200 mt-16 md:mt-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-gray-600">
+            <p>&copy; 2025 Relatório do Incidente — conteúdo compilado para fins informativos.</p>
+            <p class="mt-2 text-sm">
+                Fontes: relatório técnico enviado pelo usuário; cobertura do incidente no The Record (9 set 2024).
+                Consulte: <a href="https://therecord.media/ransomware-attack-forces-london-high-school-to-close"
+                    class="text-blue-600 underline" target="_blank" rel="noopener noreferrer">The Record — artigo</a>.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // interação das fases
+            const lifecycleData = {
+                1: "**1. Acesso Inicial:** Esta fase marca o ponto de entrada do ataque. Os vetores mais comuns incluem campanhas de phishing direcionadas, exploração de vulnerabilidades em serviços expostos (como RDP sem autenticação forte) ou o uso de credenciais roubadas. O objetivo é obter acesso inicial à rede da vítima.",
+                2: "**2. Movimentação Lateral e Exfiltração:** Uma vez dentro da rede, os atacantes buscam escalar privilégios, mapear a infraestrutura e identificar sistemas críticos. Eles se movem lateralmente para comprometer mais máquinas e contas, e frequentemente exfiltram dados sensíveis (como os >200 GB relatados neste incidente) antes de lançar o ransomware, usando técnicas como compressão e tunelamento.",
+                3: "**3. Execução do Ransomware:** Nesta fase, o ransomware é implantado e executado em larga escala. Isso resulta na criptografia massiva de arquivos e sistemas, tornando-os inacessíveis. Serviços críticos, como e-mail, sistemas de gestão escolar e servidores de arquivos, são paralisados, causando interrupção operacional imediata.",
+                4: "**4. Extorsão e Divulgação:** Após a criptografia, os atacantes deixam notas de resgate e, em muitos casos, publicam amostras dos dados roubados em sites de vazamento na dark web. A ameaça é de divulgação completa dos dados caso o resgate não seja pago, adicionando uma camada de pressão e impacto à reputação da organização.",
+                5: "**5. Limpeza e Recuperação:** Esta fase envolve a contenção do ataque, remoção do malware e a restauração dos sistemas e dados. É crucial ter backups imutáveis e offline para garantir a recuperação sem pagar o resgate. A reconstrução da infraestrutura e a validação da integridade dos dados são passos fundamentais.",
+                6: "**6. Pós-Incidente e Lições Aprendidas:** Após a recuperação inicial, é essencial realizar uma análise forense detalhada para entender a causa raiz, as vulnerabilidades exploradas e o impacto total. Políticas de segurança são revisadas, controles são aprimorados e treinamentos de conscientização são realizados para prevenir futuros incidentes e fortalecer a postura de segurança."
+            };
+
+            const lifecycleSteps = document.querySelectorAll(".step-item");
+            const detailsContainer = document.getElementById("fase-text");
+
+            function updateLifecycleDetails(step) {
+                lifecycleSteps.forEach(s => s.classList.remove("active"));
+                const activeStep = document.querySelector(`.step-item[data-step=\'${step}\']`);
+                if (activeStep) activeStep.classList.add("active");
+                detailsContainer.innerHTML = lifecycleData[step]; // Usar innerHTML para renderizar negrito
+            }
+
+            lifecycleSteps.forEach(step => {
+                step.addEventListener("click", () => updateLifecycleDetails(step.dataset.step));
+                step.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        updateLifecycleDetails(step.dataset.step);
+                    }
+                });
+            });
+            updateLifecycleDetails("1");
+
+            // animação das KPIs (simples)
+            const kpiSection = document.getElementById("resumo");
+            const kpiObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        document.querySelectorAll(".kpi-card .text-3xl").forEach((el) => {
+                            // Implementação de um efeito de contagem simples para os KPIs
+                            const target = parseInt(el.textContent.replace(/[^0-9]/g, ""));
+                            let current = 0;
+                            const increment = target / 100; // Incremento para 100 passos
+
+                            const timer = setInterval(() => {
+                                current += increment;
+                                if (current < target) {
+                                    el.textContent = "~" + Math.round(current).toLocaleString();
+                                } else {
+                                    el.textContent = "~" + target.toLocaleString();
+                                    clearInterval(timer);
+                                }
+                            }, 20); // Ajuste a velocidade da animação aqui
+                        });
+                        kpiObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            if (kpiSection) kpiObserver.observe(kpiSection);
+        });
+    </script>
+</body>
+
+</html>
